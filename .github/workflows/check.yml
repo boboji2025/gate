@@ -21,7 +21,6 @@ on:
         description: '单节点检测超时（秒）'
         required: false
         default: '25'
-        default: '25'
 
 permissions:
   contents: read
