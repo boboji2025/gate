@@ -80,6 +80,8 @@ jobs:
           mkdir -p public/admin
           cp assets/admin/index.html public/admin/index.html
           cp assets/sstp_nodes.txt public/sstp_nodes.txt
+          mkdir -p public/login
+          cp assets/login/index.html public/login/index.html
           echo "Copied admin assets into public/"
 
       - name: Ensure GitHub Pages is enabled
