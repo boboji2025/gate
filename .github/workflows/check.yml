@@ -5,6 +5,12 @@ name: VPN Gate Node Check
 # 单次检测约消耗 150~200 次请求（全天仅占 ~2%）；仓库连续 60 天无提交会自动暂停定时任务。
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'assets/**'
+      - '.github/workflows/check.yml'
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
@@ -68,6 +74,13 @@ jobs:
           EDGE_PER_NODE: '3'
           MIN_SUCCESS_RATIO: '0'
         run: python vpngate.py
+
+      - name: Copy admin assets into Pages output
+        run: |
+          mkdir -p public/admin
+          cp assets/admin/index.html public/admin/index.html
+          cp assets/sstp_nodes.txt public/sstp_nodes.txt
+          echo "Copied admin assets into public/"
 
       - name: Ensure GitHub Pages is enabled
         env:
